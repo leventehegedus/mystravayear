@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Futás 2026 — 10 diagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sans:'Space Grotesk',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--cream:#F6EBD3}
+*{box-sizing:border-box;margin:0}
+body{background:#121212;color:var(--cream);font-family:var(--sans);padding:clamp(8px,2vw,26px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#bfb49a;margin-bottom:10px}
+.grid{display:grid;gap:clamp(6px,1vw,12px);grid-template-columns:1fr}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;container-type:inline-size;aspect-ratio:4/5;overflow:hidden;background:var(--bg);color:var(--ink)}
+.in{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;gap:2.4cqw;padding:5.2cqw 5.2cqw 4.6cqw}
+.tile::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+ background-image:
+  linear-gradient(115deg,transparent 46%,rgba(0,0,0,.10) 49%,transparent 52%),
+  linear-gradient(28deg,transparent 60%,rgba(255,255,255,.14) 62%,transparent 65%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .45 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.008 .02' numOctaves='4' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .15  0 0 0 0 .1  0 0 0 1.1 -.35'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");}
+.hd{display:flex;align-items:baseline;gap:2.6cqw}
+.num{font:500 3.2cqw var(--mono);opacity:.8}
+h2{font:700 4cqw var(--sans);letter-spacing:.09em;text-transform:uppercase}
+.plot{flex:1;display:flex;align-items:center;min-width:0}
+.plot svg{width:100%;height:auto;display:block;overflow:visible}
+.take{font:500 3.9cqw/1.35 var(--sans)}
+.ft{display:flex;justify-content:space-between;align-items:flex-end;gap:3cqw}
+details summary{cursor:pointer;font:500 3cqw var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.tbl{font:3cqw var(--mono)}
+details[open] .tbl{position:absolute;left:0;right:0;bottom:15cqw;max-height:60%;overflow:auto;background:var(--bg);padding:3cqw 5.2cqw;z-index:4;box-shadow:0 -2cqw 3cqw rgba(0,0,0,.18)}
+.tbl table{border-collapse:collapse;width:100%}
+.tbl th,.tbl td{padding:2px 6px;text-align:left;border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.dots{display:flex;flex-wrap:wrap;width:14.4cqw;gap:.8cqw}
+.dots i{width:2.7cqw;height:2.7cqw;border-radius:50%;background:var(--ink);opacity:.85}
+.lb{font:400 11px var(--mono);fill:currentColor}
+.lb.b{font-weight:500}
+.sm{font:400 10px var(--mono);fill:currentColor}
+.big{font:700 54px var(--sans)}
+.mid{font:500 15px var(--mono)}
+.halo{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+.grd{stroke:currentColor;opacity:.2;stroke-width:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw}
+.stats b{display:block;font:700 7cqw var(--sans)}
+.stats span{font:400 2.9cqw/1.3 var(--mono)}
+.wscroll{overflow-x:auto}
+@media(min-width:640px){.wscroll{grid-column:span 2}}
+@media(max-width:639px){.tile.wide{min-width:760px}}
+.tile.wide{aspect-ratio:8/5}
+.wide .in{gap:1.2cqw;padding:2.6cqw 2.6cqw 2.3cqw}
+.wide .num{font-size:1.6cqw}.wide h2{font-size:2cqw}.wide .take{font-size:1.95cqw}
+.wide .stats{gap:1.5cqw}.wide .stats b{font-size:3.5cqw}.wide .stats span{font-size:1.45cqw}
+.wide .dots{width:auto;flex-wrap:nowrap;gap:.4cqw}.wide .dots i{width:1.35cqw;height:1.35cqw}
+.wide details summary{font-size:1.5cqw}
+.wide details[open] .tbl{padding:1.5cqw 2.6cqw;font-size:1.5cqw;bottom:7cqw}
+.halves{display:grid;grid-template-columns:1fr 1fr;column-gap:5.2cqw}
+.halves .take{margin-top:1cqw}
+.exp .wscroll{overflow:visible}.exp .tile.wide{width:2160px;min-width:0}
+.sec{grid-column:1/-1;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#bfb49a;margin:10px 0 2px}
+.dots.many{width:29cqw}
+.exp .sec{display:none}
+.exp{padding:0}.exp .grid{display:block}.exp .tile{width:1080px;margin:0 0 20px}.exp .ft details,.exp .top,.exp .note{display:none}
+#tip{position:fixed;z-index:9;pointer-events:none;opacity:0;background:#1D2050;color:#F6EBD3;font:12px/1.4 var(--mono);padding:6px 9px;border-radius:4px;white-space:pre-line;box-shadow:0 2px 10px rgba(0,0,0,.4);max-width:260px}
+.note{margin-top:14px;font:12px/1.5 var(--mono);color:#a89e86;max-width:900px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>Futás 2026 · 10 diagram · 12 lapozós slide (1080×1350)</span><span>Forrás: Montis / Intervals.icu · 2026. jan. 1. – nov. 24.</span></div>
+<main class="grid" id="grid"></main>
+<p class="note">Módszer: a Montis MCP-n át lekért Intervals.icu tevékenységek. A távolság az átlagsebesség × mozgásidő becslése. A szakaszokra bontott futások külön tevékenységként szerepelnek; „futónap” az a nap, amikor volt futás. A „futás” a futópados (virtuális) futásokat is tartalmazza. Fitnesz = CTL, fáradtság = ATL (Intervals.icu). A napszak-diagram a kezdési időpontból és a mozgásidőből, 30 perces sávokra osztva rakja szét a km-t (a megállások nem szerepelnek). A két maratoni futás a 10 leghosszabb között a hivatalos 42,195 km-rel szerepel. A diagramok alatt az „adatok” gombbal táblázatban is megnézhető minden érték.</p>
+</div>
+<div id="tip"></div>
+
+<script>
+const RAW=`
+1124 17:57 R 45 3461 115 2.99 42 41
+1123 19:30 R 40 2450 136 3.27 42 41
+1121 09:14 R 92 6527 127 3.07 43 47
+1120 14:04 R 82 4095 122 3.66 42 40
+1119 16:17 R 51 3020 138 3.32 41 34
+1117 10:53 R 37 2252 142 3.30 41 36
+1114 12:30 R 135 4771 143 4.44 43 48
+1114 11:36 R 15 1221 121 2.84 43 48
+1113 18:22 R 19 1269 135 3.16 41 32
+1111 13:28 R 52 3060 145 3.33 42 40
+1109 19:27 R 41 2625 134 3.21 43 43
+1107 12:00 R 120 6865 133 3.13 44 51
+1107 11:40 R 9 716 133 2.91 44 51
+1105 15:21 R 51 3068 148 3.31 43 44
+1104 22 B 9 753 138 5.63 43 43
+1104 18 B 5 977 105 4.42 43 43
+1104 17:30 R 23 1563 129 3.05 43 43
+1103 17:51 R 56 4060 135 3.08 43 44
+1103 15 B 9 1728 101 0 43 44
+1102 21 Y 2 1490 73 0 43 41
+1101 19:00 R 28 2029 137 2.97 44 47
+1031 17:06 R 6 465 115 2.80 44 50
+1031 14:23 R 130 8249 143 3.03 44 50
+1030 15:26 R 49 3033 132 3.27 42 37
+1029 22 Y 4 1921 84 0 42 36
+1028 16:17 R 90 4642 143 3.61 43 41
+1028 11 B 13 1781 118 4.35 43 41
+1026 20:38 R 36 2297 137 3.23 42 36
+1025 09 W 28 15059 79 1.38 42 36
+1024 12 W 17 6818 91 1.34 43 38
+1024 10:50 R 99 7094 144 2.93 43 38
+1023 09 W 53 21386 88 1.26 41 26
+1022 19:12 R 37 2307 127 3.24 41 21
+1015 17:05 R 39 2472 136 3.19 47 45
+1013 17:51 R 42 3219 123 2.97 48 53
+1011 09:00 R 261 10177 169 4.17 50 63
+1011 08:36 R 8 527 131 3.09 50 63
+1009 11 B 11 2320 102 4.74 45 36
+1009 11:08 R 22 1371 127 3.24 45 36
+1008 16:17 R 42 2384 141 3.40 46 36
+1006 18:02 R 25 2103 125 2.85 47 41
+1004 08:20 R 102 6147 142 3.26 49 50
+1002 10:19 R 75 4092 139 3.54 49 48
+1001 14:09 R 50 2973 141 3.36 48 44
+0929 17:43 R 52 3457 125 3.21 49 50
+0928 17:25 R 36 2289 133 3.22 49 49
+0927 17:15 R 30 1900 128 3.22 49 51
+0927 10 W 22 11751 77 1.24 49 51
+0926 10 W 42 19061 83 1.26 49 51
+0925 15:26 R 139 6939 153 3.60 49 53
+0924 17:40 R 36 2257 138 3.26 47 40
+0923 16:58 R 86 4295 138 3.67 47 40
+0922 19:26 R 37 2259 132 3.28 46 33
+0917 16:35 R 162 7971 160 3.77 51 57
+0915 11:54 R 57 3741 141 3.21 50 48
+0914 16:10 R 37 2294 129 3.24 50 46
+0912 17 B 8 1386 110 5.28 51 55
+0912 10:33 R 125 7298 141 3.45 51 55
+0910 16:56 R 69 3722 143 3.53 50 50
+0909 17:24 R 56 3880 141 3.10 50 47
+0909 10 B 2 433 107 3.97 50 47
+0909 09 B 1 419 86 3.93 50 47
+0908 16:54 R 47 3175 137 3.15 50 45
+0906 12 B 8 1184 117 4.10 51 52
+0906 08:00 R 137 4818 174 4.41 51 52
+0906 07:37 R 5 312 137 3.20 51 52
+0906 06 B 8 1099 120 5.39 51 52
+0904 19:00 R 19 1309 126 3.07 50 41
+0904 12 B 11 2326 98 4.67 50 41
+0902 20:53 R 39 2460 133 3.26 51 49
+0902 19 B 3 659 104 4.59 51 49
+0902 17 B 3 714 97 4.31 51 49
+0901 17:53 R 38 3263 125 2.84 51 49
+0831 20 B 13 2022 112 5.88 52 51
+0831 19 Y 1 674 65 0 52 51
+0830 19:14 R 102 5764 142 3.47 53 57
+0829 19 B 2 533 104 5.69 52 50
+0829 18:10 R 29 1867 132 3.29 52 50
+0828 19:52 R 71 4026 139 3.47 52 53
+0827 20:37 R 36 2304 128 3.21 52 50
+0826 23 B 4 837 104 5.02 52 53
+0826 18 B 4 902 93 4.80 52 53
+0825 17:52 R 52 3571 128 3.15 53 59
+0823 20 Y 3 1589 77 0 54 70
+0823 13:49 R 38 2879 124 3.01 54 70
+0822 16:56 R 194 9036 152 3.87 55 75
+0821 10:15 R 30 2099 134 3.09 51 56
+0820 11:49 R 58 4054 141 3.12 52 60
+0818 22 B 4 968 95 4.00 53 70
+0818 20 B 3 856 92 4.58 53 70
+0818 17:50 R 54 3392 126 3.32 53 70
+0818 17 Y 1 607 72 0 53 70
+0818 09 B 1 467 83 3.50 53 70
+0817 19:11 R 30 1884 131 3.25 53 71
+0817 18 Y 2 1022 78 0 53 71
+0816 17 B 1 597 79 3.60 53 78
+0816 07:30 R 138 7012 154 3.57 53 78
+0815 17:24 R 32 2075 132 3.12 51 68
+0815 08:52 R 76 4346 133 3.25 51 68
+0814 08:37 R 48 3479 126 2.92 50 62
+0813 18:07 R 20 1661 126 3.16 50 64
+0813 17:46 R 26 940 151 4.23 50 64
+0813 17:07 R 27 1723 135 2.93 50 64
+0813 08:42 R 30 1977 125 3.04 50 64
+0812 08:19 R 29 2034 130 2.95 49 58
+0811 07:10 R 131 7435 145 3.36 49 63
+0810 19:11 R 36 2811 130 2.85 47 52
+0809 11:11 R 39 1837 145 3.83 47 55
+0809 10:16 R 35 1506 159 4.05 47 55
+0809 09:24 R 36 1479 141 4.11 47 55
+0809 08:31 R 36 1498 165 4.08 47 55
+0809 08:18 R 6 416 142 3.02 47 55
+0808 12:43 R 19 1176 136 3.29 45 40
+0807 15 S 8 1693 104 0 46 43
+0806 06:46 R 69 3336 146 3.75 46 48
+0805 21 B 3 782 95 3.47 46 45
+0805 20 B 9 1356 114 5.19 46 45
+0804 17:53 R 45 3342 123 3.06 47 50
+0803 21:00 R 30 1887 132 3.23 47 51
+0802 15 B 2 796 81 3.78 47 54
+0802 13 B 6 2069 89 3.47 47 54
+0801 17:36 R 46 2402 141 3.52 48 61
+0801 17 B 2 1111 78 3.72 48 61
+0801 13 B 2 524 80 2.62 48 61
+0801 12 B 4 1330 87 3.27 48 61
+0731 06:35 R 134 6708 161 3.73 48 62
+0730 21:55 R 25 1639 133 3.16 46 51
+0729 09 B 7 1166 116 4.99 46 55
+0729 08:26 R 89 3659 169 4.10 46 55
+0728 17:50 R 52 3661 127 3.11 45 49
+0726 11:25 R 5 367 152 2.64 46 56
+0726 08:47 R 164 8514 160 3.53 46 56
+0724 19:37 R 67 3233 148 3.74 44 45
+0724 13 B 4 882 101 4.48 44 45
+0724 12 B 5 816 110 4.81 44 45
+0722 15:55 R 52 2861 152 3.50 45 46
+0721 17:49 R 41 3629 121 2.76 44 46
+0720 20:40 R 30 1895 143 3.22 44 46
+0719 07:46 R 125 7706 153 3.25 45 49
+0718 19:17 R 50 2977 150 3.36 43 37
+0714 05:23 R 37 3280 118 2.54 46 54
+0713 13 W 35 14415 87 1.35 46 57
+0713 08 W 25 11449 82 1.30 46 57
+0712 08 W 37 15451 87 1.11 46 56
+0711 16:43 R 45 3946 136 2.54 46 59
+0711 08 W 36 12565 89 0.94 46 59
+0710 18:07 R 28 2582 131 2.61 45 56
+0710 12 W 36 13727 89 1.12 45 56
+0709 10 W 67 20070 93 1.01 45 54
+0708 11 W 40 14950 87 1.03 44 52
+0707 10 W 39 18350 84 1.31 44 54
+0707 04:38 R 96 6517 132 3.07 44 54
+0706 17:24 R 28 1894 136 3.18 42 42
+0706 10 W 61 15483 96 1.06 42 42
+0704 17:31 R 36 2229 140 3.31 42 40
+0703 22:03 R 30 1771 138 3.34 42 40
+0702 22:14 R 7 581 146 2.64 42 42
+0702 20:44 R 116 4975 162 4.02 42 42
+0702 20:19 R 16 1012 129 3.28 42 42
+0701 22 B 6 1192 108 4.83 40 27
+0701 19 B 7 995 117 5.66 40 27
+0630 20:59 R 10 675 131 3.01 41 29
+0630 17:52 R 34 2857 128 2.87 41 29
+0629 21:05 R 20 1280 132 3.19 40 27
+0624 08:53 R 33 2290 127 3.07 45 50
+0623 21:14 R 5 425 136 2.77 45 52
+0623 18:51 R 7 557 124 2.94 45 52
+0623 18:39 R 11 385 140 4.45 45 52
+0623 18:05 R 14 1284 119 2.79 45 52
+0623 17:53 R 7 467 130 3.10 45 52
+0622 16:42 R 35 2341 132 3.15 45 53
+0621 19:40 R 153 8973 144 3.34 46 56
+0619 09:28 R 77 4620 134 3.25 44 48
+0618 18 B 2 826 81 3.95 43 43
+0618 16 B 2 818 85 3.71 43 43
+0618 10:02 R 37 2549 127 3.10 43 43
+0617 14:10 R 74 4335 146 3.54 43 44
+0616 17:52 R 49 3780 128 3.00 43 39
+0615 21:01 R 28 2008 132 3.00 42 37
+0612 09:06 R 99 5911 136 3.39 45 52
+0611 23 B 4 683 104 4.65 44 45
+0611 20 B 6 778 116 4.71 44 45
+0611 17 B 5 955 110 5.27 44 45
+0611 16:17 R 53 3054 133 3.60 44 45
+0611 14 B 7 1001 111 5.00 44 45
+0610 18 B 23 2536 125 6.49 43 40
+0610 17 Y 2 1201 75 0 43 40
+0609 18:48 R 73 4227 154 3.41 43 43
+0608 19:40 R 60 3249 154 3.36 43 38
+0606 10:51 R 20 1415 135 3.14 43 40
+0605 11:02 R 108 5938 153 3.37 44 43
+0604 19:16 R 38 2145 147 3.44 42 33
+0604 17 B 7 1322 110 5.80 42 33
+0604 15 B 15 1526 129 4.93 42 33
+0602 17:48 R 44 3742 126 2.80 43 33
+0601 18:21 R 31 1755 147 3.43 43 31
+0531 20 B 7 1326 111 4.42 43 31
+0531 19 B 7 1360 108 4.73 43 31
+0530 12 S 3 376 120 0 44 34
+0528 18:06 R 99 5375 148 3.37 46 45
+0526 19:43 R 26 1507 144 3.48 46 42
+0525 18:35 R 119 6576 152 3.35 46 44
+0524 13 W 39 14403 88 1.26 44 33
+0522 23 B 7 1661 105 4.41 45 36
+0522 19 B 7 1860 97 4.27 45 36
+0521 21 B 3 668 105 4.28 46 40
+0521 20 B 2 558 102 5.08 46 40
+0521 18:43 R 37 2204 141 3.33 46 40
+0517 07:35 R 250 10398 164 4.09 50 61
+0517 07:23 R 3 207 120 3.17 50 61
+0517 06:22 R 5 318 134 3.18 50 61
+0515 16:34 R 9 666 119 2.99 46 35
+0515 15:01 R 27 1576 137 3.41 46 35
+0514 08:58 R 29 1814 130 3.25 46 35
+0512 12:39 R 53 2840 145 3.52 48 42
+0510 20:28 R 38 2178 139 3.38 49 46
+0508 18:07 R 127 6514 149 3.53 50 54
+0506 17:37 R 9 618 133 3.14 49 50
+0506 17:09 R 18 574 154 4.65 49 50
+0506 16:44 R 8 485 126 3.24 49 50
+0506 14 Y 2 1207 72 0 49 50
+0505 18 B 2 372 105 3.62 50 52
+0505 18:03 R 18 1273 138 3.09 50 52
+0505 17 B 8 1185 114 4.47 50 52
+0505 17:04 R 34 1087 174 4.62 50 52
+0505 16:50 R 7 429 136 3.29 50 52
+0505 16 B 7 1210 106 4.47 50 52
+0504 20:08 R 20 1266 122 3.17 49 49
+0502 17:33 R 156 8991 149 3.36 51 61
+0430 18:21 R 90 4480 146 3.70 50 54
+0429 11:06 R 20 1178 130 3.36 49 48
+0429 09:47 R 11 656 139 3.47 49 48
+0428 17:32 R 46 3104 129 3.13 49 51
+0425 22 B 9 1669 113 4.79 51 68
+0425 17 B 6 1239 104 5.24 51 68
+0425 02:40 R 51 2504 142 3.78 51 68
+0424 23:26 R 44 1803 166 4.11 51 69
+0424 23:12 R 2 143 121 2.69 51 69
+0424 20:59 R 85 3582 164 4.08 51 69
+0424 20:44 R 2 191 119 2.26 51 69
+0424 16:49 R 62 2583 173 4.07 51 69
+0424 14:05 R 48 1942 174 4.13 51 69
+0424 13:47 R 3 229 119 3.21 51 69
+0423 17:37 R 36 2136 141 3.40 46 41
+0421 17:49 R 46 3684 121 2.92 48 49
+0419 11:11 R 48 2639 165 3.56 49 57
+0419 09:41 R 11 841 140 3.05 49 57
+0419 08:48 R 71 2906 174 4.13 49 57
+0419 08:25 R 19 1161 138 3.35 49 57
+0417 17:11 R 59 3380 146 3.41 48 49
+0417 16 Y 1 934 75 0 48 49
+0416 19:19 R 69 3992 142 3.45 47 47
+0415 22 B 5 1459 96 3.71 47 44
+0415 19 B 7 1277 108 4.58 47 44
+0415 18:15 R 36 2286 139 3.21 47 44
+0414 17:50 R 41 3676 115 2.73 47 43
+0411 15:16 R 28 1932 122 3.11 49 58
+0410 11:04 R 167 8387 156 3.58 50 63
+0408 16:58 R 86 4436 151 3.61 48 54
+0406 20:16 R 39 2568 128 3.20 48 56
+0405 16:20 R 134 6681 158 3.74 49 59
+0404 21 Y 2 1114 74 0 47 48
+0404 15 W 5 4583 67 1.24 47 48
+0404 11 W 17 10986 75 1.33 47 48
+0403 18:03 R 33 1865 132 3.48 47 51
+0403 11 W 41 16968 83 1.34 47 51
+0402 17:30 R 86 3900 155 3.87 46 48
+0331 17:07 R 47 2910 128 3.27 47 49
+0330 21:05 R 4 270 122 2.91 47 49
+0330 20:06 R 39 2555 129 3.22 47 49
+0328 11:44 R 11 1098 115 2.54 48 58
+0328 09:18 R 73 5355 125 3.02 48 58
+0327 12 B 4 618 119 3.98 47 53
+0327 10:24 R 114 5426 165 3.69 47 53
+0327 10 B 3 570 108 4.12 47 53
+0326 19 B 12 2305 105 5.46 45 43
+0326 18 Y 3 1381 76 0 45 43
+0325 17:54 R 70 3290 151 3.65 46 48
+0324 18:45 R 5 420 0 2.86 45 44
+0324 17:50 R 49 3440 127 2.99 45 44
+0322 10:34 R 12 1023 127 2.62 46 50
+0322 09:00 R 142 5213 149 4.08 46 50
+0322 08:39 R 9 656 122 3.03 46 50
+0320 13:54 R 32 1868 133 3.22 45 37
+0318 16:51 R 48 2443 142 3.45 46 44
+0317 17:28 R 37 2521 126 3.09 46 43
+0314 08:21 R 31 1836 125 3.35 48 59
+0313 13:37 R 10 681 141 2.84 49 63
+0313 11:41 R 143 6845 155 3.65 49 63
+0312 16:35 R 41 2214 133 3.32 46 49
+0311 16:49 R 83 4116 144 3.57 46 50
+0310 17:18 R 55 3252 143 3.14 45 45
+0308 07 W 21 22669 67 0 46 50
+0307 07 W 23 23365 66 0 47 55
+0306 11:48 R 138 7352 157 3.41 48 60
+0305 17:13 R 94 4335 132 3.69 45 48
+0303 17:49 R 59 4058 133 3.09 45 47
+0228 11:00 R 120 5925 156 3.38 47 60
+0227 11:40 R 42 2192 140 3.37 45 51
+0226 18:19 R 111 5089 143 3.74 45 52
+0226 17 Y 1 906 72 0 45 52
+0224 17:51 R 48 4113 129 2.73 45 49
+0223 21:25 R 38 2355 136 3.13 45 50
+0221 09:30 R 138 6957 171 3.43 46 59
+0221 09:11 R 9 774 141 2.79 46 59
+0220 15:54 R 27 1834 125 3.14 44 46
+0219 14:02 R 52 2787 140 3.39 44 49
+0218 16 Y 2 1203 77 0 44 48
+0217 17:52 R 52 3636 134 3.06 45 56
+0215 09:34 R 164 8967 147 3.35 46 65
+0214 13 W 21 11448 79 1.24 43 50
+0213 16:32 R 68 4109 129 3.27 43 54
+0212 17:25 R 95 4483 144 3.70 43 52
+0210 17:51 R 55 3713 129 3.10 43 52
+0208 16:44 R 39 2400 138 3.34 43 59
+0207 10:36 R 141 7127 150 3.51 43 63
+0206 10:01 R 55 2982 145 3.38 41 51
+0205 19 Y 3 1625 79 0 41 50
+0204 16:57 R 94 4523 158 3.67 42 57
+0202 19:01 R 47 2444 138 3.38 41 60
+0202 18 Y 2 1225 70 0 41 60
+0131 16:08 R 32 1787 147 3.36 42 71
+0131 08:42 R 3 245 138 2.56 42 71
+0131 07:37 R 88 3815 161 3.93 42 71
+0131 07:04 R 24 1590 136 3.15 42 71
+0130 16:07 R 33 1676 142 3.58 40 60
+0130 12 W 11 6198 77 1.34 40 60
+0129 06:30 R 157 9710 149 3.09 40 62
+0128 08:06 R 50 3194 142 3.13 37 48
+0127 16:57 R 46 2935 141 3.17 37 47
+0127 16:39 R 25 880 179 3.43 37 47
+0127 16:05 R 26 1489 157 3.37 37 47
+0127 08:23 R 31 1776 149 3.39 37 47
+0126 17:20 R 53 2948 137 3.44 34 35
+0125 12 W 16 6160 87 0.68 34 32
+0125 08:00 R 33 1960 158 3.08 34 32
+0124 07:46 R 40 2522 137 3.20 34 29
+0122 19:37 R 32 1881 141 3.26 34 32
+0120 17:50 R 42 3787 121 2.66 35 37
+0118 17 N 17 3379 105 1.96 36 42
+0118 10:00 R 120 5657 155 3.75 36 42
+0118 09:42 R 9 638 131 3.00 36 42
+0115 18 N 19 3474 106 2.15 35 34
+0114 16:01 R 34 2422 132 2.74 35 36
+0113 17:44 R 82 3587 170 3.98 35 37
+0112 16 Y 3 1802 76 0 34 30
+0111 09:17 R 76 4170 133 3.43 35 34
+0110 13 W 14 6777 84 1.19 34 28
+0109 17:38 R 84 3890 163 3.86 34 30
+0108 18 N 21 3863 108 1.74 33 21
+0107 18 Y 3 1351 82 0 33 21
+0106 17:49 R 53 4239 130 2.84 34 25
+0106 17 Y 1 374 83 0 34 25
+0105 18:19 R 31 2246 131 2.91 34 20
+0105 17 Y 3 1172 85 0 34 20
+0102 10 W 25 9026 86 1.04 35 25
+`;
+const Y=2026, DAY=864e5;
+const MS=['jan','feb','márc','ápr','máj','jún','júl','aug','szept','okt','nov','dec'];
+const MN=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const MI=['J','F','M','Á','M','J','J','A','Sz','O','N','D'];
+const WD=['hétfő','kedd','szerda','csütörtök','péntek','szombat','vasárnap'];
+const WS=['H','K','Sze','Cs','P','Szo','V'];
+const nf=(x,d=0)=>x.toLocaleString('hu-HU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const dshort=dt=>MS[dt.getMonth()]+'. '+dt.getDate()+'.';
+const wdIdx=dt=>(dt.getDay()+6)%7;
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=t=>`data-tip="${esc(t)}"`;
+
+const rows=RAW.trim().split('\n').map(l=>{
+  const [md,hm,t,load,secs,hr,spd,ctl,atl]=l.trim().split(/\s+/);const h=+hm.slice(0,2),mi=hm.includes(':')?+hm.slice(3):0;
+  const m=+md.slice(0,2)-1,d=+md.slice(2);
+  return {key:md,m,d,dt:new Date(Y,m,d),h,st:h*60+mi,t,load:+load,secs:+secs,hr:+hr,spd:+spd,ctl:+ctl,atl:+atl,km:t==='R'?(+spd)*(+secs)/1000:0};
+}).sort((a,b)=>a.dt-b.dt||a.h-b.h);
+const runs=rows.filter(r=>r.t==='R');
+const jan1=new Date(Y,0,1), mon0=new Date(Y,0,1-((jan1.getDay()+6)%7));
+const dayIdx=dt=>Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-jan1)/DAY);
+const weekIdx=dt=>Math.floor(Math.round((new Date(dt.getFullYear(),dt.getMonth(),dt.getDate())-mon0)/DAY)/7);
+const byDay=new Map();
+rows.forEach(r=>{let o=byDay.get(r.key);if(!o){o={dt:r.dt,km:0,runN:0,secs:0,types:new Set(),load:0};byDay.set(r.key,o)}
+  o.km+=r.km;if(r.t==='R'){o.runN++;o.secs+=r.secs}o.types.add(r.t);o.load+=r.load});
+const runDays=[...byDay.values()].filter(o=>o.runN>0);
+const totalKm=sum(runs,r=>r.km), totalSecs=sum(runs,r=>r.secs);
+const keyOf=dt=>String(dt.getMonth()+1).padStart(2,'0')+String(dt.getDate()).padStart(2,'0');
+const lastDt=rows[rows.length-1].dt, DEND=dayIdx(lastDt);
+
+const COL={orange:'#E8832A',olive:'#46623F',mustard:'#E9BE2F',navy:'#23265A',pink:'#E58CA0',teal:'#137A78',cream:'#F0E2C8',red:'#BB2A32',inkD:'#1D2050',inkL:'#F6EBD3'};
+
+/* 1 */
+function c1(K){
+  const hrs=totalSecs/3600;
+  const svg=`<svg viewBox="0 0 360 340" role="img" aria-label="Idei futott kilométerek összesen">
+  <circle cx="180" cy="140" r="130" fill="${K.mark}"/>
+  <text x="180" y="150" text-anchor="middle" class="big" fill="${COL.inkL}">${nf(totalKm)}</text>
+  <text x="180" y="180" text-anchor="middle" class="mid" fill="${COL.inkL}">km futás</text>
+  ${[[60,runDays.length,'futónap'],[180,nf(hrs),'óra'],[300,pc(totalSecs/totalKm),'átl. tempó /km']].map(([x,v,l])=>`<text x="${x}" y="300" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="22" fill="currentColor">${v}</text><text x="${x}" y="320" text-anchor="middle" class="sm">${l}</text>`).join('')}
+  </svg>`;
+  return {svg,take:`Egy év, egy kör: ${nf(totalKm)} km ${runDays.length} futónapon.`,table:{h:['mutató','érték'],r:[['futott km',nf(totalKm,1)],['futónap',runDays.length],['futásidő (óra)',nf(totalSecs/3600,1)],['átl. tempó (/km)',pc(totalSecs/totalKm)]]}};
+}
+/* 2 */
+function c2(K){
+  const mk=Array.from({length:12},()=>({km:0,days:new Set(),secs:0}));
+  runs.forEach(r=>{const o=mk[r.m];o.km+=r.km;o.secs+=r.secs;o.days.add(r.key)});
+  const max=Math.max(...mk.map(o=>o.km));let bi=mk.findIndex(o=>o.km===max);
+  let s='';
+  mk.forEach((o,i)=>{const cx=45+(i%4)*90,cy=46+Math.floor(i/4)*118;
+    if(!o.km)s+=`<circle cx="${cx}" cy="${cy}" r="12" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 3" ${T(MN[i]+': még nincs adat')}/>`;
+    else s+=`<circle cx="${cx}" cy="${cy}" r="${Math.sqrt(o.km/max)*40}" fill="${K.mark}" ${T(`${MN[i]}: ${nf(o.km)} km\n${o.days.size} futónap · ${nf(o.secs/3600,1)} óra${i===lastDt.getMonth()?'\n(a hónap még tart)':''}`)}/>`;
+    if(o.km)s+=`<text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="17" fill="${COL.inkD}" pointer-events="none">${nf(o.km)}</text>`;
+    s+=`<text x="${cx}" y="${cy+58}" text-anchor="middle" class="lb b">${MS[i]}</text>`;
+  });
+  const avg=sum(mk.slice(0,lastDt.getMonth()),o=>o.km)/lastDt.getMonth();
+  return {svg:`<svg viewBox="0 0 360 356" role="img" aria-label="Havi futott kilométerek körökkel">${s}</svg>`,
+   take:`Csúcs: ${MN[bi]} (${nf(max)} km). Átlag: ${nf(avg)} km/hó (a most futó hónap nélkül).`,
+   table:{h:['hónap','km','futónap','óra'],r:mk.map((o,i)=>[MN[i],nf(o.km,1),o.days.size,nf(o.secs/3600,1)])}};
+}
+/* 3 */
+function c3(K){
+  const W=weekIdx(lastDt)+1, wk=Array.from({length:W},()=>({km:0,days:new Set()}));
+  runs.forEach(r=>{const o=wk[weekIdx(r.dt)];o.km+=r.km;o.days.add(r.key)});
+  const x0=30,x1=352,yb=250,yt=26,max=Math.max(...wk.map(o=>o.km)),ymax=Math.ceil(max/25)*25,bw=(x1-x0)/W;
+  const Yy=v=>yb-v/ymax*(yb-yt);
+  let s='';
+  for(let v=0;v<=ymax;v+=25)s+=`<line x1="${x0}" x2="${x1}" y1="${Yy(v)}" y2="${Yy(v)}" class="grd"/><text x="${x0-6}" y="${Yy(v)+4}" text-anchor="end" class="sm">${v}</text>`;
+  const full=wk.slice(1,W-1),avg=sum(full,o=>o.km)/full.length;
+  wk.forEach((o,i)=>{const st=new Date(mon0.getTime()+i*7*DAY+3600e3),en=new Date(mon0.getTime()+(i*7+6)*DAY+3600e3);
+    const h=o.km/ymax*(yb-yt);
+    s+=`<rect x="${x0+i*bw+.8}" y="${yb-h}" width="${bw-1.6}" height="${Math.max(h,0)}" rx="2" fill="${K.mark}" ${i===W-1?'opacity=".5"':''} ${T(`${dshort(st)} – ${dshort(en)}: ${nf(o.km)} km\n${o.days.size} futónap${i===W-1?' (a hét még tart)':''}`)}/>`});
+  s+=`<line x1="${x0}" x2="${x1}" y1="${Yy(avg)}" y2="${Yy(avg)}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${x1}" y="12" text-anchor="end" class="lb b">- - átlag ${nf(avg)} km/hét</text>`;
+  const pk=wk.findIndex(o=>o.km===max),px=x0+pk*bw+bw/2;
+  s+=`<text x="${px}" y="${Yy(max)-6}" text-anchor="${px>300?'end':'middle'}" class="lb b halo">csúcs ${nf(max)}</text>`;
+  for(let m=0;m<=lastDt.getMonth();m++){const i=weekIdx(new Date(Y,m,1));s+=`<text x="${x0+i*bw+bw/2}" y="268" text-anchor="middle" class="sm">${MI[m]}</text>`}
+  s+=`<text x="0" y="12" class="lb">km / hét</text>`;
+  return {svg:`<svg viewBox="0 0 360 280" role="img" aria-label="Heti futott kilométerek oszlopokkal">${s}</svg>`,
+   take:`Átlag ${nf(avg)} km/hét; a legerősebb hét ${nf(max)} km volt (a ${dshort(new Date(mon0.getTime()+pk*7*DAY+3600e3))}-án kezdődő héten).`,
+   table:{h:['hét kezdete','km','futónap'],r:wk.map((o,i)=>[dshort(new Date(mon0.getTime()+i*7*DAY+3600e3)),nf(o.km,1),o.days.size])}};
+}
+/* 4 */
+function c4(K){
+  const mp=new Map();rows.forEach(r=>mp.set(r.key,{doy:dayIdx(r.dt),ctl:r.ctl,atl:r.atl,dt:r.dt}));
+  const pts=[...mp.values()].sort((a,b)=>a.doy-b.doy),dmax=pts[pts.length-1].doy;
+  const x0=30,x1=286,yb=250,yt=30,X=d=>x0+d/dmax*(x1-x0),Yy=v=>yb-v/80*(yb-yt);
+  let s='';
+  for(let v=0;v<=80;v+=20)s+=`<line x1="${x0}" x2="${x1}" y1="${Yy(v)}" y2="${Yy(v)}" class="grd"/><text x="${x0-6}" y="${Yy(v)+4}" text-anchor="end" class="sm">${v}</text>`;
+  for(let m=0;m<=lastDt.getMonth();m++)s+=`<text x="${X(dayIdx(new Date(Y,m,1)))}" y="268" text-anchor="middle" class="sm">${MI[m]}</text>`;
+  const path=k=>pts.map((p,i)=>(i?'L':'M')+X(p.doy).toFixed(1)+' '+Yy(p[k]).toFixed(1)).join('');
+  const L=pts[pts.length-1];
+  s+=`<path d="${path('atl')}" fill="none" stroke="${COL.mustard}" stroke-width="1.6" stroke-linejoin="round"/><path d="${path('ctl')}" fill="none" stroke="${K.mark}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+  s+=`<text x="${x1+8}" y="${Yy(L.ctl)-4}" class="lb b">fitnesz</text><text x="${x1+8}" y="${Yy(L.atl)+13}" class="lb" fill="${COL.mustard}" style="fill:${COL.mustard}">fáradtság</text>`;
+  s+=`<g font-family="var(--mono)" font-size="11"><line x1="30" x2="48" y1="12" y2="12" stroke="${K.mark}" stroke-width="3"/><text x="53" y="16" class="lb">fitnesz (CTL)</text><line x1="150" x2="168" y1="12" y2="12" stroke="${COL.mustard}" stroke-width="1.6"/><text x="173" y="16" class="lb">fáradtság (ATL)</text></g>`;
+  s+=`<line class="cr" x1="0" x2="0" y1="${yt}" y2="${yb}" stroke="currentColor" stroke-width="1" style="display:none"/><circle class="d1" r="4.5" fill="${K.mark}" stroke="${K.bg}" stroke-width="2" style="display:none"/><circle class="d2" r="4.5" fill="${COL.mustard}" stroke="${K.bg}" stroke-width="2" style="display:none"/>`;
+  s+=`<rect class="ov" data-dyn x="${x0}" y="${yt-6}" width="${x1-x0}" height="${yb-yt+12}" fill="transparent"/>`;
+  const pk=pts.reduce((a,b)=>b.ctl>a.ctl?b:a);
+  return {svg:`<svg viewBox="0 0 360 280" role="img" aria-label="Fitnesz és fáradtság az év során">${s}</svg>`,
+   take:`A fitneszed ${pts[0].ctl}-ról indult, csúcsa ${pk.ctl} (${dshort(pk.dt)}), most ${L.ctl}.`,
+   table:{h:['dátum','fitnesz','fáradtság'],r:pts.filter((p,i)=>i%7===0||i===pts.length-1).map(p=>[dshort(p.dt),p.ctl,p.atl])},
+   init(svg){const ov=svg.querySelector('.ov'),cr=svg.querySelector('.cr'),d1=svg.querySelector('.d1'),d2=svg.querySelector('.d2');
+    ov.addEventListener('pointermove',e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+      let b=pts[0];pts.forEach(q=>{if(Math.abs(X(q.doy)-p.x)<Math.abs(X(b.doy)-p.x))b=q});
+      cr.setAttribute('x1',X(b.doy));cr.setAttribute('x2',X(b.doy));d1.setAttribute('cx',X(b.doy));d1.setAttribute('cy',Yy(b.ctl));d2.setAttribute('cx',X(b.doy));d2.setAttribute('cy',Yy(b.atl));
+      [cr,d1,d2].forEach(n=>n.style.display='');showTip(`${MN[b.dt.getMonth()]} ${b.dt.getDate()}.\nfitnesz ${b.ctl} · fáradtság ${b.atl}\nforma ${b.ctl-b.atl>0?'+':''}${b.ctl-b.atl}`,e)});
+    ov.addEventListener('pointerleave',()=>{[cr,d1,d2].forEach(n=>n.style.display='none');hideTip()})}};
+}
+/* 5 */
+function c5(K){
+  const G=[['R','Futás',COL.red],['W','Gyaloglás',COL.olive],['B','Kerékpár',COL.orange],['Y','Jóga',COL.teal],['N','Sífutás',COL.navy],['S','Úszás',COL.pink]];
+  const d=G.map(([t,n,c])=>{const a=rows.filter(r=>r.t===t);return {t,n,c,h:sum(a,r=>r.secs)/3600,k:a.length,load:sum(a,r=>r.load)}}).sort((a,b)=>b.h-a.h);
+  const tot=sum(d,o=>o.h);let s='';
+  d.forEach((o,i)=>{const R=Math.max(5,82*Math.sqrt(o.h/d[0].h));
+    const cx=i===0?100:i===1?268:[45,135,225,315][i-2],cy=i===0?118:i===1?108:262;
+    s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${o.c}" ${o.t==='S'?`stroke="${K.ink}" stroke-width="1.5"`:''} ${T(`${o.n}: ${nf(o.h,1)} óra\n${o.k} alkalom · terhelés ${o.load}`)}/>`;
+    if(R>=44)s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="16" fill="${COL.inkL}">${o.n}</text><text x="${cx}" y="${cy+16}" text-anchor="middle" class="lb" style="fill:${COL.inkL}">${nf(o.h)} óra</text>`;
+    else s+=`<text x="${cx}" y="${cy+R+15}" text-anchor="middle" class="lb b">${o.n}</text><text x="${cx}" y="${cy+R+28}" text-anchor="middle" class="lb">${nf(o.h,1)} óra</text>`;
+  });
+  return {svg:`<svg viewBox="0 0 360 336" role="img" aria-label="Edzésidő sportáganként, körök területe arányos">${s}</svg>`,
+   take:`A ${d[0].n.toLowerCase()} az edzésidő ${nf(d[0].h/tot*100)}%-a (${nf(d[0].h)} óra az összesen ${nf(tot)} órából).`,
+   table:{h:['sport','óra','alkalom'],r:d.map(o=>[o.n,nf(o.h,1),o.k])}};
+}
+/* 6 */
+function c6(K){
+  const MC=lastDt.getMonth()+1,km=Array.from({length:7},()=>Array(MC).fill(0)),n=Array.from({length:7},()=>Array(MC).fill(0));
+  runDays.forEach(o=>{const w=wdIdx(o.dt),m=o.dt.getMonth();km[w][m]+=o.km;n[w][m]++});
+  const max=Math.max(...km.flat());let s='';
+  for(let m=0;m<MC;m++)s+=`<text x="${46+m*28}" y="18" text-anchor="middle" class="sm">${MI[m]}</text>`;
+  for(let w=0;w<7;w++){s+=`<text x="2" y="${44+w*36}" class="sm">${WS[w]}</text>`;
+    for(let m=0;m<MC;m++){const cx=46+m*28,cy=40+w*36,v=km[w][m];
+      s+=v?`<circle cx="${cx}" cy="${cy}" r="${Math.max(2,Math.sqrt(v/max)*13)}" fill="${K.mark}" ${T(`${WD[w]} · ${MN[m]}: ${nf(v)} km\n${n[w][m]} futónap`)}/>`:`<circle cx="${cx}" cy="${cy}" r="1.6" fill="currentColor" opacity=".35"/>`}}
+  const wt=km.map(a=>sum(a,x=>x)),bi=wt.indexOf(Math.max(...wt)),we=(wt[5]+wt[6])/sum(wt,x=>x);
+  return {svg:`<svg viewBox="0 0 360 300" role="img" aria-label="Futott kilométerek hét napja és hónap szerint">${s}</svg>`,
+   take:`Legtöbb km: ${WD[bi]} (${nf(wt[bi])} km). A kilométerek ${nf(we*100)}%-a hétvégére esik.`,
+   table:{h:['nap','összes km','futónap'],r:WD.map((w,i)=>[w,nf(wt[i],1),sum(n[i],x=>x)])}};
+}
+/* 7 */
+function c7(K){
+  const NB=48,bk=Array.from({length:NB},()=>({km:0,n:0})),tm=m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+  runs.forEach(r=>{const dur=r.secs/60,s=r.st,e=s+dur;
+    for(let b=Math.floor(s/30);b*30<e;b++){const lo=Math.max(s,b*30),hi=Math.min(e,b*30+30);if(hi<=lo)continue;const o=bk[((b%NB)+NB)%NB];o.km+=r.km*(hi-lo)/dur;o.n++}});
+  const max=Math.max(...bk.map(o=>o.km)),hs=Array.from({length:24},(_,i)=>bk[2*i].km+bk[2*i+1].km),hmax=Math.max(...hs),bh=hs.indexOf(hmax),cx=180,cy=165,Rr=104;
+  let s=`<circle cx="${cx}" cy="${cy}" r="${Rr}" fill="none" stroke="currentColor" stroke-opacity=".25"/>`;
+  bk.forEach((o,b)=>{const a=(b+.5)/NB*2*Math.PI-Math.PI/2,x=cx+Rr*Math.cos(a),y=cy+Rr*Math.sin(a);
+    s+=o.km?`<circle cx="${x}" cy="${y}" r="${Math.max(2,Math.sqrt(o.km/max)*13)}" fill="${K.mark}" stroke="${K.bg}" stroke-width="1.5" ${T(`${tm(b*30)}–${tm(b*30+30)} · ${nf(o.km)} km\n${o.n} futás érinti ezt a sávot`)}/>`:`<circle cx="${x}" cy="${y}" r="1.4" fill="currentColor" opacity=".4"/>`});
+  for(let h=0;h<24;h+=3){const a=h/24*2*Math.PI-Math.PI/2;s+=`<text x="${cx+(Rr+30)*Math.cos(a)}" y="${cy+(Rr+30)*Math.sin(a)+4}" text-anchor="middle" class="lb b">${h}</text>`}
+  s+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="21" fill="currentColor">${tm(bh*60)}–${tm(bh*60+60)}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" class="lb">csúcsóra</text>`;
+  const T0=sum(bk,o=>o.km),mor=sum(bk.slice(10,24),o=>o.km)/T0,eve=sum(bk.slice(32,44),o=>o.km)/T0;
+  const sorted=runs.map(r=>r.st).sort((a,b)=>a-b),med=sorted[Math.floor(sorted.length/2)];
+  return {svg:`<svg viewBox="0 0 360 330" role="img" aria-label="Futások napszaki eloszlása félórás sávokban">${s}</svg>`,
+   take:`Legtöbbet ${tm(bh*60)} és ${tm(bh*60+60)} között futsz (${nf(hmax/T0*100)}% a km-ednek). Reggel (5–11) ${nf(mor*100)}%, este (16–22) ${nf(eve*100)}%.`,
+   table:{h:['időszak','km','futás'],r:bk.map((o,b)=>[tm(b*30)+'–'+tm(b*30+30),nf(o.km,1),o.n]).filter(r=>r[2]>0)}};
+}
+/* 8 */
+function c8(K){
+  const P=runs.filter(r=>r.secs>=1200&&r.hr>0&&r.spd>0).map(r=>({...r,pace:1000/r.spd}));
+  const X=p=>36+(400-Math.min(400,Math.max(210,p)))/190*308,Yy=h=>270-(Math.min(185,Math.max(100,h))-100)/85*254;let s='';
+  [120,140,160,180].forEach(v=>s+=`<line x1="36" x2="344" y1="${Yy(v)}" y2="${Yy(v)}" class="grd"/><text x="30" y="${Yy(v)+4}" text-anchor="end" class="sm">${v}</text>`);
+  [210,240,270,300,330,360,390].forEach(p=>s+=`<text x="${X(p)}" y="288" text-anchor="middle" class="sm">${pc(p)}</text>`);
+  s+=`<text x="36" y="12" class="lb">pulzus (ütés/perc)</text><text x="190" y="308" text-anchor="middle" class="lb">← lassabb  tempó (perc/km)  gyorsabb →</text>`;
+  [...P].sort((a,b)=>b.secs-a.secs).forEach(r=>{s+=`<circle cx="${X(r.pace)}" cy="${Yy(r.hr)}" r="${Math.min(8,Math.max(2.6,Math.sqrt(r.secs/60)*.85))}" fill="${K.mark}" fill-opacity=".85" stroke="${K.bg}" stroke-width="1" ${T(`${dshort(r.dt)}\n${nf(r.km,1)} km · ${pc(r.pace)}/km · ${r.hr} ütés/perc`)}/>`});
+  const n=P.length,sx=sum(P,r=>r.pace),sy=sum(P,r=>r.hr),sxx=sum(P,r=>r.pace*r.pace),syy=sum(P,r=>r.hr*r.hr),sxy=sum(P,r=>r.pace*r.hr);
+  const rr=(n*sxy-sx*sy)/Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy));
+  const ap=sum(P,r=>r.secs)/sum(P,r=>r.km),ah=sum(P,r=>r.hr*r.secs)/sum(P,r=>r.secs);
+  return {svg:`<svg viewBox="0 0 360 320" role="img" aria-label="Tempó és pulzus minden 20 percnél hosszabb futásra">${s}</svg>`,
+   take:`${n} futás (≥20 perc): átlag ${pc(ap)}/km tempó, ${nf(ah)} ütés/perc. ${rr<-.25?`Gyorsabb tempónál magasabb a pulzus (kapcsolat erőssége: r = ${nf(Math.abs(rr),2)}).`:rr>.25?`Lassabb tempónál magasabb a pulzus (r = ${nf(rr,2)}).`:`A tempó és a pulzus kapcsolata gyenge (r = ${nf(rr,2)}).`}`,
+   table:{h:['mutató','érték'],r:[['futás (≥20 perc)',n],['átl. tempó',pc(ap)+'/km'],['átl. pulzus',nf(ah)],['korreláció (r)',nf(rr,2)]]}};
+}
+/* 9 */
+function c9(K){
+  const edges=[0,5,10,15,20,25,1e9],names=['<5','5–10','10–15','15–20','20–25','25+'];
+  const cnt=names.map((_,i)=>runDays.filter(o=>o.km>=edges[i]&&o.km<edges[i+1]).length),max=Math.max(...cnt);
+  const unit=[1,2,3,4,5,6,8,10].find(u=>max/u<=17)||10,base=280;let s='';
+  cnt.forEach((c,i)=>{const cx=36+i*52+26,full=Math.floor(c/unit),fr=c/unit-full;
+    for(let k=0;k<full;k++)s+=`<circle cx="${cx}" cy="${base-8-k*14}" r="5.5" fill="${K.mark}" ${T(`${names[i]} km: ${c} futónap`)}/>`;
+    if(fr>0)s+=`<circle cx="${cx}" cy="${base-8-full*14}" r="${5.5*Math.sqrt(fr)}" fill="${K.mark}" ${T(`${names[i]} km: ${c} futónap`)}/>`;
+    s+=`<text x="${cx}" y="${base-14*(full+(fr>0?1:0))-6}" text-anchor="middle" class="lb b halo">${c}</text><text x="${cx}" y="298" text-anchor="middle" class="lb">${names[i]}</text>`});
+  s+=`<line x1="36" x2="348" y1="${base}" y2="${base}" stroke="currentColor" stroke-width="1.5"/><text x="190" y="316" text-anchor="middle" class="lb">futónap napi össztávja (km)</text><text x="36" y="12" class="lb">● = ${unit} futónap</text>`;
+  const sorted=runDays.map(o=>o.km).sort((a,b)=>a-b),med=sorted[Math.floor(sorted.length/2)],bi=cnt.indexOf(max);
+  return {svg:`<svg viewBox="0 0 360 324" role="img" aria-label="Futónapok eloszlása napi össztáv szerint">${s}</svg>`,
+   take:`A leggyakoribb napi táv ${names[bi]} km (${nf(max/runDays.length*100)}% a futónapoknak). Medián: ${nf(med,1)} km.`,
+   table:{h:['napi táv (km)','futónap'],r:names.map((n,i)=>[n,cnt[i]])}};
+}
+/* 10 */
+function c10(K){
+  const MAR=42.195,disp=r=>r.km>=42?MAR:r.km,top=[...runs].sort((a,b)=>b.km-a.km).slice(0,10),max=disp(top[0]);let s='';
+  top.forEach((r,i)=>{const d=disp(r),pcs=d===MAR?r.secs/MAR:1000/r.spd,y=22+i*31,L=d/max*195;
+    s+=`<text x="0" y="${y+4}" class="lb">${dshort(r.dt)}</text><rect x="76" y="${y-4}" width="${L}" height="8" rx="4" fill="${K.mark}" ${T(`${dshort(r.dt)} · ${nf(d,1)} km${d===MAR?' (maraton)':''}\n${pc(pcs)}/km · ${r.hr?r.hr+' ütés/perc':'nincs pulzus'}\n${Math.floor(r.secs/3600)} ó ${Math.round(r.secs%3600/60)} p`)}/><circle cx="${76+L}" cy="${y}" r="7" fill="${K.mark}" stroke="${K.bg}" stroke-width="2"/><text x="${76+L+14}" y="${y+4}" class="lb b">${nf(d,1)} km</text>`});
+  const mars=top.filter(r=>r.km>=42).sort((a,b)=>a.dt-b.dt),nm=top.find(r=>r.km<42);
+  return {svg:`<svg viewBox="0 0 360 330" role="img" aria-label="A tíz leghosszabb futás">${s}</svg>`,
+   take:`${mars.length===2?'Két maraton':'Maraton'} (${nf(MAR,1)} km): ${mars.map(r=>dshort(r.dt)).join(' és ')} A leghosszabb nem maratoni futás ${nf(nm.km,1)} km (${dshort(nm.dt)}).`,
+   table:{h:['dátum','km','tempó/km','pulzus'],r:top.map(r=>[dshort(r.dt),nf(disp(r),1),pc(disp(r)===MAR?r.secs/MAR:1000/r.spd),r.hr||'–'])}};
+}
+/* 11-12: egy panoráma, két lapozós slide */
+function c11(K){
+  const W=weekIdx(lastDt)+1,x0=26,x1=694,cw=(x1-x0)/W,rh=26,SPLIT=24;
+  const maxD=Math.max(...runDays.map(o=>o.km)),rMax=cw*.46;let s='';
+  for(let m=0;m<=lastDt.getMonth();m++)s+=`<text x="${x0+Math.floor((dayIdx(new Date(Y,m,1))+3)/7)*cw}" y="14" class="sm">${MS[m]}</text>`;
+  WS.forEach((w,i)=>s+=`<text x="0" y="${42+i*rh}" class="sm">${w}</text>`);
+  for(let i=0;i<=DEND;i++){const dt=new Date(Y,0,1+i),o=byDay.get(keyOf(dt)),has=o&&o.runN>0;
+    const cx=x0+(Math.floor((i+3)/7)+.5)*cw,cy=38+((i+3)%7)*rh;
+    if(has)s+=`<circle cx="${cx}" cy="${cy}" r="${Math.max(2.4,Math.sqrt(o.km/maxD)*rMax)}" fill="${K.mark}" ${T(`${MN[dt.getMonth()]} ${dt.getDate()}., ${WD[wdIdx(dt)]}\n${nf(o.km,1)} km`)}/>`;
+    else if(o)s+=`<circle cx="${cx}" cy="${cy}" r="${cw*.2}" fill="none" stroke="currentColor" stroke-width="1.2" ${T(`${MN[dt.getMonth()]} ${dt.getDate()}. · más edzés`)}/>`;
+    else s+=`<circle cx="${cx}" cy="${cy}" r="1.3" fill="currentColor" opacity=".35" ${T(`${MN[dt.getMonth()]} ${dt.getDate()}. · pihenő`)}/>`}
+  const ly=38+7*rh+8;
+  s+=`<g transform="translate(0,${ly})"><circle cx="4" cy="0" r="5" fill="${K.mark}"/><text x="14" y="4" class="lb">futás (méret = km)</text><circle cx="154" cy="0" r="3.2" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="164" y="4" class="lb">más edzés</text><circle cx="254" cy="0" r="1.2" fill="currentColor" opacity=".5"/><text x="262" y="4" class="lb">pihenő</text></g>`;
+  const half=(i0,i1)=>{let best=0,cur=0,bEnd=0,gap=0,gcur=0,gEnd=0,act=0,rd=0,km=0;
+    for(let i=i0;i<=i1;i++){const o=byDay.get(keyOf(new Date(Y,0,1+i))),has=o&&o.runN>0;if(o)act++;
+      if(has){rd++;km+=o.km;cur++;gcur=0;if(cur>best){best=cur;bEnd=i}}else{cur=0;gcur++;if(gcur>gap){gap=gcur;gEnd=i}}}
+    return {i0,i1,best,bEnd,gap,gEnd,act,rd,km,nd:i1-i0+1}};
+  const hv=[half(0,SPLIT*7-4),half(SPLIT*7-3,DEND)];
+  const D=i=>new Date(Y,0,1+i);
+  const extra=`<div class="halves">${hv.map(q=>`<div><div class="stats"><div><b>${q.best} nap</b><span>leghosszabb futássorozat (${dshort(D(q.bEnd-q.best+1))} – ${dshort(D(q.bEnd))})</span></div><div><b>${q.gap} nap</b><span>leghosszabb futásmentes szakasz (vége: ${dshort(D(q.gEnd))})</span></div><div><b>${nf(q.rd/q.nd*100)}%</b><span>futónap (${q.rd} / ${q.nd} nap)</span></div></div><p class="take">${dshort(D(q.i0))} – ${dshort(D(q.i1))}: ${q.rd} futónap, ${nf(q.km)} km, plusz ${q.act-q.rd} további aktív nap.</p></div>`).join('')}</div>`;
+  const mt={};byDay.forEach(o=>{const m=o.dt.getMonth();mt[m]=mt[m]||{rd:0,act:0,km:0};mt[m].act++;if(o.runN){mt[m].rd++;mt[m].km+=o.km}});
+  return {svg:`<svg viewBox="0 0 720 ${ly+14}" role="img" aria-label="Naptár: minden nap egy kör, a futónapok mérete a kilométerekkel arányos">${s}</svg>`,extra,take:'',
+   table:{h:['hónap','futónap','aktív nap','km'],r:Object.entries(mt).map(([m,o])=>[MN[m],o.rd,o.act,nf(o.km,1)])}};
+}
+
+/* bónusz 13-17 */
+const onMark=c=>['#23265A','#46623F','#BB2A32'].includes(c)?COL.inkL:COL.inkD;
+function c13(K){
+  const cum=[];let t=0;for(let i=0;i<=DEND;i++){const o=byDay.get(keyOf(new Date(Y,0,1+i)));if(o)t+=o.km;cum.push(t)}
+  const x0=38,x1=336,yb=270,yt=24,ymax=Math.ceil(t/500)*500,X=i=>x0+i/DEND*(x1-x0),Yy=v=>yb-v/ymax*(yb-yt);let s='';
+  for(let v=0;v<=ymax;v+=500)s+=`<line x1="${x0}" x2="${x1}" y1="${Yy(v)}" y2="${Yy(v)}" class="grd"/><text x="${x0-6}" y="${Yy(v)+4}" text-anchor="end" class="sm">${nf(v)}</text>`;
+  for(let m=0;m<=lastDt.getMonth();m++)s+=`<text x="${X(dayIdx(new Date(Y,m,1)))}" y="288" text-anchor="middle" class="sm">${MI[m]}</text>`;
+  s+=`<path d="${cum.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Yy(v).toFixed(1)).join('')}" fill="none" stroke="${K.mark}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  for(let i=0;i<=DEND;i+=3)s+=`<circle cx="${X(i)}" cy="${Yy(cum[i])}" r="6" fill="transparent" ${T(`${dshort(new Date(Y,0,1+i))}: ${nf(cum[i])} km eddig`)}/>`;
+  const ms=[];for(let v=500;v<=t;v+=500){const i=cum.findIndex(c=>c>=v);ms.push([v,i]);
+    s+=`<circle cx="${X(i)}" cy="${Yy(v)}" r="6" fill="${K.mark}" stroke="${K.bg}" stroke-width="2.5"/><text x="${X(i)-15}" y="${Yy(v)-4}" text-anchor="end" class="lb b">${nf(v)} km</text><text x="${X(i)-15}" y="${Yy(v)+9}" text-anchor="end" class="sm">${dshort(new Date(Y,0,1+i))}</text>`}
+  s+=`<text x="${x1}" y="${Yy(t)-10}" text-anchor="end" class="lb b halo">${nf(t)} km</text><text x="38" y="12" class="lb">összesen, napról napra</text>`;
+  const f=v=>{const q=ms.find(a=>a[0]===v);return q?dshort(new Date(Y,0,1+q[1])):null};
+  return {svg:`<svg viewBox="0 0 360 304" role="img" aria-label="Kumulált futott kilométerek az év során">${s}</svg>`,
+   take:`${nf(t)} km ${DEND+1} nap alatt, napi átlag ${nf(t/(DEND+1),1)} km.${f(1000)?` Az 1000. km: ${f(1000)}`:''}${f(2000)?`, a 2000.: ${f(2000)}`:''}`,
+   table:{h:['mérföldkő','dátum'],r:ms.map(([v,i])=>[nf(v)+' km',dshort(new Date(Y,0,1+i))])}};
+}
+function c14(K){
+  const W=weekIdx(lastDt)+1,wd=Array(W).fill(0);runDays.forEach(o=>wd[weekIdx(o.dt)]++);
+  const full=wd.slice(1,W-1),cnt=Array(8).fill(0);full.forEach(c=>cnt[c]++);
+  const max=Math.max(...cnt),mode=cnt.indexOf(max);let s='';
+  cnt.forEach((c,k)=>{const cx=45+(k%4)*90,cy=70+Math.floor(k/4)*150;
+    s+=c?`<circle cx="${cx}" cy="${cy}" r="${Math.max(9,Math.sqrt(c/max)*40)}" fill="${K.mark}" ${T(`${k} futónap/hét: ${c} hét`)}/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="17" fill="${onMark(K.mark)}" pointer-events="none">${c}</text>`:`<circle cx="${cx}" cy="${cy}" r="10" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 3"/><text x="${cx}" y="${cy+4}" text-anchor="middle" class="lb">0</text>`;
+    s+=`<text x="${cx}" y="${cy+62}" text-anchor="middle" class="lb b">${k} nap</text>`});
+  s+=`<text x="0" y="12" class="lb">hány hétben futottál ennyi napot?</text>`;
+  return {svg:`<svg viewBox="0 0 360 290" role="img" aria-label="A hetek száma a heti futónapok szerint">${s}</svg>`,
+   take:`Leggyakoribb: ${mode} futónap/hét (${max} hét a ${full.length}-ből). ${cnt[5]+cnt[6]+cnt[7]} hétben legalább 5 napot futottál.`,
+   table:{h:['futónap/hét','hetek'],r:cnt.map((c,k)=>[k,c])}};
+}
+function c15(K){
+  const R=runs.filter(r=>r.secs>=600&&r.spd>0),edges=[0,240,270,300,330,360,390,1e9],names=['4:00-nál gyorsabb','4:00–4:30','4:30–5:00','5:00–5:30','5:30–6:00','6:00–6:30','6:30-nál lassabb'];
+  const kb=names.map((_,i)=>sum(R.filter(r=>{const p=1000/r.spd;return p>=edges[i]&&p<edges[i+1]}),r=>r.km)),tot=sum(kb,x=>x),max=Math.max(...kb);let s='';
+  kb.forEach((v,i)=>{const y=34+i*40,L=v/max*170;
+    s+=`<text x="0" y="${y+4}" class="lb">${names[i]}</text><rect x="118" y="${y-10}" width="${Math.max(L,3)}" height="20" rx="10" fill="${K.mark}" ${T(`${names[i]} /km: ${nf(v)} km (${nf(v/tot*100)}%)`)}/><text x="${118+L+8}" y="${y+4}" class="lb b">${nf(v)} km</text>`});
+  s+=`<text x="0" y="12" class="lb">tempó /km · km a futásokból (≥10 perc)</text>`;
+  const bi=kb.indexOf(max),f5=sum(kb.slice(0,3),x=>x)/tot,f45=sum(kb.slice(0,2),x=>x)/tot;
+  return {svg:`<svg viewBox="0 0 360 320" role="img" aria-label="Futott kilométerek tempósávok szerint">${s}</svg>`,
+   take:`A km-ek ${nf(kb[bi]/tot*100)}%-át ${names[bi]} /km tempóban futod. 5:00/km-nél gyorsabb: ${nf(f5*100)}%, 4:30/km-nél gyorsabb: ${nf(f45*100)}%.`,
+   table:{h:['tempó /km','km','%'],r:names.map((n,i)=>[n,nf(kb[i],1),nf(kb[i]/tot*100)])}};
+}
+function c16(K){
+  const E=runs.filter(r=>r.secs>=1800&&r.secs<=7200&&r.hr>=115&&r.hr<=145&&r.spd>0),MC=lastDt.getMonth()+1;
+  const md=Array.from({length:MC},(_,m)=>{const a=E.filter(r=>r.m===m);return {n:a.length,p:a.length?sum(a,r=>r.secs)/sum(a,r=>r.km):null,hr:a.length?sum(a,r=>r.hr)/a.length:0}});
+  const ok=md.filter(o=>o.n>=3),mn=Math.min(...ok.map(o=>o.p)),mx=Math.max(...ok.map(o=>o.p)),lo=Math.floor((mn-8)/10)*10,hi=Math.ceil((mx+8)/10)*10;
+  const x0=40,x1=336,yt=34,yb=262,X=m=>x0+(m+.5)/MC*(x1-x0),Yy=p=>yt+(p-lo)/(hi-lo)*(yb-yt);let s='';
+  for(let k=0;k<=4;k++){const p=lo+(hi-lo)*k/4;s+=`<line x1="${x0}" x2="${x1}" y1="${Yy(p)}" y2="${Yy(p)}" class="grd"/><text x="${x0-6}" y="${Yy(p)+4}" text-anchor="end" class="sm">${pc(p)}</text>`}
+  const pts=md.map((o,m)=>o.n>=3?[X(m),Yy(o.p)]:null);
+  s+=`<path d="${pts.filter(Boolean).map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('')}" fill="none" stroke="${K.mark}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  md.forEach((o,m)=>{s+=`<text x="${X(m)}" y="284" text-anchor="middle" class="sm">${MI[m]}</text>`;
+    if(o.n>=3)s+=`<circle cx="${X(m)}" cy="${Yy(o.p)}" r="${Math.min(11,Math.max(5,Math.sqrt(o.n)*2.2))}" fill="${K.mark}" stroke="${K.bg}" stroke-width="2" ${T(`${MN[m]}: ${pc(o.p)}/km\n${o.n} futás · átl. pulzus ${nf(o.hr)}`)}/><text x="${X(m)}" y="${Yy(o.p)-15}" text-anchor="middle" class="sm halo">${pc(o.p)}</text>`;
+    else s+=`<circle cx="${X(m)}" cy="${yb}" r="3" fill="none" stroke="currentColor" stroke-opacity=".5"/>`});
+  s+=`<text x="40" y="12" class="lb">↑ gyorsabb · átlagtempó /km</text>`;
+  const a=ok[0],b=ok[ok.length-1],d=b.p-a.p;
+  return {svg:`<svg viewBox="0 0 360 300" role="img" aria-label="Könnyű futások átlagtempója havonta">${s}</svg>`,
+   take:`Azonos, könnyű pulzustartományban (115–145 ütés/perc, 30–120 perc): ${pc(a.p)}-ról ${pc(b.p)}-ra ${d<0?'gyorsultál':'lassultál'} (${nf(Math.abs(d))} mp/km). A pont mérete a futások számával nő.`,
+   table:{h:['hónap','tempó /km','futás'],r:md.map((o,m)=>[MN[m],o.p?pc(o.p):'–',o.n])}};
+}
+function c17(K){
+  const days=[...byDay.values()].map(o=>{const rs=runs.filter(r=>r.key===keyOf(o.dt)&&r.km>=42);return {...o,kmD:o.km-sum(rs,r=>r.km)+rs.length*42.195}}).sort((a,b)=>b.load-a.load).slice(0,10),max=days[0].load;let s='';
+  days.forEach((o,i)=>{const cx=36+(i%5)*72,cy=56+Math.floor(i/5)*150,r=Math.max(17,Math.sqrt(o.load/max)*33);
+    s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${K.mark}" ${T(`${dshort(o.dt)} (${WD[wdIdx(o.dt)]}): terhelés ${o.load}\n${nf(o.kmD,1)} km`)}/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-family="var(--sans)" font-weight="700" font-size="15" fill="${onMark(K.mark)}" pointer-events="none">${o.load}</text><text x="${cx}" y="${cy+50}" text-anchor="middle" class="lb b">${dshort(o.dt)}</text><text x="${cx}" y="${cy+64}" text-anchor="middle" class="sm">${o.kmD>0?nf(o.kmD,1)+' km':'más edzés'}</text>`});
+  s+=`<text x="0" y="12" class="lb">napi edzésterhelés (Intervals.icu)</text>`;
+  const we=days.filter(o=>wdIdx(o.dt)>=5).length;
+  return {svg:`<svg viewBox="0 0 360 330" role="img" aria-label="A tíz legnagyobb edzésterhelésű nap">${s}</svg>`,
+   take:`A legkeményebb nap ${dshort(days[0].dt)} volt (terhelés ${days[0].load}, ${nf(days[0].kmD,1)} km). A 10 napból ${we} hétvégére esett.`,
+   table:{h:['dátum','terhelés','km'],r:days.map(o=>[dshort(o.dt),o.load,nf(o.kmD,1)])}};
+}
+const TILES=[
+ {n:1,title:'2026 · futás',bg:COL.orange,ink:COL.inkD,mark:COL.olive,f:c1},
+ {n:2,title:'Havi kilométerek',bg:COL.olive,ink:COL.inkL,mark:COL.mustard,f:c2},
+ {n:3,title:'Heti kilométerek',bg:COL.pink,ink:COL.inkD,mark:COL.navy,f:c3},
+ {n:4,title:'Fitnesz és fáradtság',bg:COL.teal,ink:COL.inkL,mark:COL.cream,f:c4},
+ {n:5,title:'Edzésidő sportáganként',bg:COL.cream,ink:COL.inkD,mark:COL.red,f:c5},
+ {n:6,title:'Melyik napon, mikor',bg:COL.mustard,ink:COL.inkD,mark:COL.navy,f:c6},
+ {n:7,title:'Napszak',bg:COL.red,ink:COL.inkL,mark:COL.cream,f:c7},
+ {n:8,title:'Tempó és pulzus',bg:COL.navy,ink:COL.inkL,mark:COL.pink,f:c8},
+ {n:9,title:'Hosszú vagy rövid nap?',bg:COL.pink,ink:COL.inkD,mark:COL.navy,f:c9},
+ {n:10,title:'10 leghosszabb futás',bg:COL.teal,ink:COL.inkL,mark:COL.cream,f:c10},
+ {n:11,n2:12,num:'11–12',title:'Az év naptára',bg:COL.olive,ink:COL.inkL,mark:COL.mustard,f:c11,wide:true},
+ {heading:'Bónusz · 5 extra poszt'},
+ {n:13,title:'Kumulált kilométerek',bg:COL.navy,ink:COL.inkL,mark:COL.orange,f:c13},
+ {n:14,title:'Hány napot futsz egy héten?',bg:COL.orange,ink:COL.inkD,mark:COL.navy,f:c14},
+ {n:15,title:'Milyen tempóban futsz?',bg:COL.teal,ink:COL.inkL,mark:COL.cream,f:c15},
+ {n:16,title:'Könnyű futások tempója',bg:COL.cream,ink:COL.inkD,mark:COL.red,f:c16},
+ {n:17,title:'10 legkeményebb nap',bg:COL.mustard,ink:COL.inkD,mark:COL.navy,f:c17}
+];
+const grid=document.getElementById('grid');
+TILES.forEach(t=>{
+  if(t.heading){const d=document.createElement('div');d.className='sec';d.textContent=t.heading;grid.appendChild(d);return}
+  const o=t.f(t),el=document.createElement('article');
+  el.className='tile'+(t.wide?' wide':'');el.style.cssText=`--bg:${t.bg};--ink:${t.ink}`;
+  el.innerHTML=`<div class="in"><div class="hd"><span class="num">${t.num||String(t.n).padStart(2,'0')}</span><h2>${t.title}</h2></div>
+  <div class="plot">${o.svg}</div>${o.extra||''}
+  ${o.take?`<p class="take">${o.take}</p>`:''}
+  <div class="ft">${t.n2?`<div class="dots" aria-hidden="true">${'<i></i>'.repeat(t.n)}</div>`:''}<details><summary>adatok</summary><div class="tbl"><table><thead><tr>${o.table.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${o.table.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>
+  <div class="dots${(t.n2||t.n)>12?' many':''}" aria-hidden="true">${'<i></i>'.repeat(t.n2||t.n)}</div></div></div>`;
+  if(t.wide){const w=document.createElement('div');w.className='wscroll';w.appendChild(el);grid.appendChild(w)}else grid.appendChild(el);
+  if(o.init)o.init(el.querySelector('svg'));
+});
+
+if(location.search.includes('export'))document.body.classList.add('exp');
+const tip=document.getElementById('tip');
+function placeTip(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=Math.max(6,x)+'px';tip.style.top=Math.max(6,y)+'px'}
+function showTip(t,e){tip.textContent=t;tip.style.opacity=1;placeTip(e)}
+function hideTip(){tip.style.opacity=0}
+function onPtr(e){const t=e.target.closest&&e.target.closest('[data-tip],[data-dyn]');if(!t){hideTip();return}if(t.hasAttribute('data-dyn'))return;showTip(t.getAttribute('data-tip'),e)}
+document.addEventListener('pointermove',onPtr);document.addEventListener('pointerdown',onPtr);
+</script>
+</body>
+</html>

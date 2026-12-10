@@ -1,0 +1,279 @@
+/* Poster tiles: ported 1:1 from reference-posters.html, laid out at a fixed design size
+   (1080×1350; panorama 2160×1350). cqw units resolve against the tile, so sizes are exact px. */
+:root {
+  --sans: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+  --cream: #f6ebd3;
+}
+
+.tile {
+  position: relative;
+  container-type: inline-size;
+  width: 1080px;
+  height: 1350px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  isolation: isolate;
+  text-align: left;
+}
+.tile * {
+  box-sizing: border-box;
+  margin: 0;
+}
+.paper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(115deg, transparent 46%, rgba(0, 0, 0, 0.1) 49%, transparent 52%),
+    linear-gradient(28deg, transparent 60%, rgba(255, 255, 255, 0.14) 62%, transparent 65%),
+    var(--paper-tile, none);
+  background-size:
+    auto,
+    auto,
+    1024px 1024px;
+}
+.in {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4cqw;
+  padding: 5.2cqw 5.2cqw 4.6cqw;
+}
+.hd {
+  display: flex;
+  align-items: baseline;
+  gap: 2.6cqw;
+}
+.num {
+  font: 500 3.2cqw var(--mono);
+  opacity: 0.8;
+}
+.tile h2 {
+  font: 700 4cqw var(--sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.plot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.plot svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.take {
+  font: 500 3.9cqw/1.35 var(--sans);
+}
+.pnote {
+  font: 400 2.3cqw/1.35 var(--mono);
+  opacity: 0.8;
+}
+.ft {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3cqw;
+}
+.tile details summary {
+  cursor: pointer;
+  font: 500 3cqw var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.tbl {
+  font: 3cqw var(--mono);
+}
+.tile details[open] .tbl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 15cqw;
+  max-height: 60%;
+  overflow: auto;
+  background: var(--bg);
+  padding: 3cqw 5.2cqw;
+  z-index: 4;
+  box-shadow: 0 -2cqw 3cqw rgba(0, 0, 0, 0.18);
+}
+.tbl table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.tbl th,
+.tbl td {
+  padding: 2px 6px;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.tbl a {
+  color: #fc5200;
+  font-weight: 500;
+  text-decoration: underline;
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  width: 14.4cqw;
+  gap: 0.8cqw;
+}
+.dots i {
+  width: 2.7cqw;
+  height: 2.7cqw;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.85;
+}
+.dots.many {
+  width: 29cqw;
+}
+.lb {
+  font: 400 11px var(--mono);
+  fill: currentColor;
+}
+.lb.b {
+  font-weight: 500;
+}
+.sm {
+  font: 400 10px var(--mono);
+  fill: currentColor;
+}
+.big {
+  font: 700 54px var(--sans);
+}
+.mid {
+  font: 500 15px var(--mono);
+}
+.halo {
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.grd {
+  stroke: currentColor;
+  opacity: 0.2;
+  stroke-width: 1;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3cqw;
+}
+.stats b {
+  display: block;
+  font: 700 7cqw var(--sans);
+}
+.stats span {
+  font: 400 2.9cqw/1.3 var(--mono);
+}
+
+/* panorama: 2160 wide, every cqw halved so px sizes match the square tiles */
+.tile.wide {
+  width: 2160px;
+}
+.wide .in {
+  gap: 1.2cqw;
+  padding: 2.6cqw 2.6cqw 2.3cqw;
+}
+.wide .num {
+  font-size: 1.6cqw;
+}
+.wide h2 {
+  font-size: 2cqw;
+}
+.wide .take {
+  font-size: 1.95cqw;
+}
+.wide .stats {
+  gap: 1.5cqw;
+}
+.wide .stats b {
+  font-size: 3.5cqw;
+}
+.wide .stats span {
+  font-size: 1.45cqw;
+}
+.wide .dots {
+  width: auto;
+  flex-wrap: nowrap;
+  gap: 0.4cqw;
+}
+.wide .dots i {
+  width: 1.35cqw;
+  height: 1.35cqw;
+}
+.wide details summary {
+  font-size: 1.5cqw;
+}
+.wide details[open] .tbl {
+  padding: 1.5cqw 2.6cqw;
+  font-size: 1.5cqw;
+  bottom: 7cqw;
+}
+.wide .ft details {
+  margin: 0 auto 0 2cqw;
+}
+.halves {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 5.2cqw;
+}
+.halves .take {
+  margin-top: 1cqw;
+}
+/* on-screen marker of the cut between slide 11 and 12 (never exported) */
+.seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1080px;
+  z-index: 3;
+  border-left: 3px dashed color-mix(in srgb, var(--ink) 55%, transparent);
+  pointer-events: none;
+}
+.seam span {
+  position: absolute;
+  top: 12px;
+  left: 10px;
+  font: 500 22px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* placeholder when a poster has too little data */
+.tile.empty .in {
+  justify-content: space-between;
+}
+.tile.empty .msg {
+  font: 700 6cqw/1.2 var(--sans);
+  max-width: 80%;
+}
+.tile.empty .sub {
+  font: 400 3cqw var(--mono);
+  opacity: 0.8;
+  margin-top: 2cqw;
+}
+.tile.empty .ring {
+  width: 40cqw;
+  height: 40cqw;
+  border-radius: 50%;
+  border: 1cqw dashed currentColor;
+  opacity: 0.35;
+  align-self: center;
+}
+.tile.empty {
+  filter: saturate(0.4);
+}
