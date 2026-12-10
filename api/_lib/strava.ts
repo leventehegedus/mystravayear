@@ -10,6 +10,8 @@ export class StravaError extends Error {
     public status: number,
     public code: 'unauthorized' | 'rate_limit' | 'revoked' | 'upstream' | 'config',
     public retryAfter = 0,
+    /** HTTP status Strava answered with (for diagnostics) */
+    public upstream = 0,
   ) {
     super(code);
   }
@@ -49,7 +51,10 @@ async function tokenRequest(body: Record<string, string>): Promise<TokenResponse
   });
   if (r.status === 400 || r.status === 401) throw new StravaError(401, 'revoked');
   if (r.status === 429) throw new StravaError(429, 'rate_limit', retryAfter(r));
-  if (!r.ok) throw new StravaError(502, 'upstream');
+  if (!r.ok) {
+    console.error('strava token error', r.status, (await r.text()).slice(0, 500));
+    throw new StravaError(502, 'upstream', 0, r.status);
+  }
   return (await r.json()) as TokenResponse;
 }
 
@@ -91,7 +96,11 @@ async function get<T>(path: string, at: string): Promise<T> {
   const r = await fetch(`${API}${path}`, { headers: { authorization: `Bearer ${at}` } });
   if (r.status === 401) throw new StravaError(401, 'unauthorized');
   if (r.status === 429) throw new StravaError(429, 'rate_limit', retryAfter(r));
-  if (!r.ok) throw new StravaError(502, 'upstream');
+  if (!r.ok) {
+    // log Strava's answer (no tokens in it) so failures are visible in the Vercel logs
+    console.error('strava api error', path.split('?')[0], r.status, (await r.text()).slice(0, 500));
+    throw new StravaError(502, 'upstream', 0, r.status);
+  }
   return (await r.json()) as T;
 }
 
@@ -125,7 +134,11 @@ export function errorResponse(req: Request, e: unknown): Response {
     if (e.code === 'unauthorized' || e.code === 'revoked')
       headers.append('set-cookie', clearCookie(req, SESSION_COOKIE));
     if (e.retryAfter) headers.set('retry-after', String(e.retryAfter));
-    return json({ error: e.code, retryAfter: e.retryAfter || undefined }, e.status, headers);
+    return json(
+      { error: e.code, retryAfter: e.retryAfter || undefined, upstream: e.upstream || undefined },
+      e.status,
+      headers,
+    );
   }
   console.error(e);
   return json({ error: 'server' }, 500);
